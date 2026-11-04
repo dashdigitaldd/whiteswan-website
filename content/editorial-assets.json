@@ -1122,6 +1122,30 @@
           "url": "/assets/services/service-celebration-closeup-1448.webp"
         }
       ]
+    },
+    "motion-night-lights": {
+      "source": "/assets/enhanced/guide-transfer-1536.webp",
+      "description": "Lit windows, lamps and pool lights cut from the night photograph for the homepage closing",
+      "method": "luminance-matte",
+      "provenance": "scripts/prepare-night-lights.py",
+      "src": "/assets/motion/night-lights-960.webp",
+      "full": "/assets/motion/night-lights-1536.webp",
+      "width": 1536,
+      "height": 864,
+      "variants": [
+        {
+          "width": 480,
+          "url": "/assets/motion/night-lights-480.webp"
+        },
+        {
+          "width": 960,
+          "url": "/assets/motion/night-lights-960.webp"
+        },
+        {
+          "width": 1536,
+          "url": "/assets/motion/night-lights-1536.webp"
+        }
+      ]
     }
   }
 }
