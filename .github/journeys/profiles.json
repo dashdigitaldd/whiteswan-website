@@ -1,0 +1,42 @@
+{
+  "primary": {
+    "success": [
+      [
+        "fill",
+        "#faq-search",
+        "pets"
+      ],
+      [
+        "click",
+        "#question-pets > summary"
+      ],
+      [
+        "visible",
+        "#question-pets[open]"
+      ]
+    ],
+    "recovery": [
+      [
+        "fill",
+        "#faq-search",
+        "zz-no-answer-zz"
+      ],
+      [
+        "visible",
+        ".faq-empty"
+      ],
+      [
+        "click",
+        "[data-faq-clear]"
+      ],
+      [
+        "hidden",
+        ".faq-empty"
+      ],
+      [
+        "visible",
+        "#question-booking"
+      ]
+    ]
+  }
+}
