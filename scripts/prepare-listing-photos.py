@@ -2,7 +2,7 @@
 from pathlib import Path
 from urllib.parse import urlsplit
 import concurrent.futures, json, time, urllib.request
-from PIL import Image, ImageOps
+import pyvips as vips
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'artifacts/listing-originals'
 OUTPUT=ROOT/'assets/listing'
@@ -23,11 +23,13 @@ def prepare(photo):
             except Exception:
                 if attempt==2:raise
                 time.sleep(1)
-    with Image.open(source) as original:
-        original=ImageOps.exif_transpose(original).convert('RGB')
-        for width in [480,960,1600,1920]:
-            variant=original.copy();variant.thumbnail((width,width*2))
-            variant.save(OUTPUT/f'{photo["id"]}-{width}.webp','WEBP',quality=80,method=4)
+    # Decode only once per source. Auto-orient before applying the size bounds.
+    original = vips.Image.thumbnail(str(source), 1920, height=3840, size='down')
+    original = original.colourspace('srgb').extract_band(0, n=3).copy_memory()
+    for width in (480, 960, 1600, 1920):
+        variant = original.thumbnail_image(width, height=width * 2, size='down')
+        variant.webpsave(str(OUTPUT / f'{photo["id"]}-{width}.webp'),
+                         Q=80, effort=4, keep='none')
     return photo['id']
 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
     for photo_id in pool.map(prepare,photos):print('Prepared',photo_id)
