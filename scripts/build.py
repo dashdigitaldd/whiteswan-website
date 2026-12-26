@@ -1,4 +1,4 @@
-"""Generate committed, build-free GitHub Pages output. Dev-only: Pillow + lxml."""
+"""Generate committed, build-free GitHub Pages output. Photo preparation runs separately."""
 from pathlib import Path
 from html import escape as esc
 import json
